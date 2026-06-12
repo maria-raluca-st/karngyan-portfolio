@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "NODE_OPTIONS=--openssl-legacy-provider nuxt",
-    "build": "NODE_OPTIONS=--openssl-legacy-provider nuxt build",
+    "build": "node -e \"const {execSync}=require('child_process');const fs=require('fs');const p=process.cwd();const nuxt=p+'/node_modules/nuxt/bin/nuxt.js';if(!fs.existsSync(nuxt)){execSync('npm install --ignore-scripts',{stdio:'inherit',cwd:p});}execSync('node '+nuxt+' generate',{stdio:'inherit',cwd:p,env:{...process.env,NODE_OPTIONS:'--openssl-legacy-provider',NUXT_TELEMETRY_DISABLED:'1'}});\"",
     "start": "nuxt start",
     "generate": "NODE_OPTIONS=--openssl-legacy-provider nuxt generate -m",
     "test": "playwright test",
